@@ -1,0 +1,16 @@
+<?php
+/* =====================================
+   LOGOUT SYSTEM
+   Online Dropshipping Management System
+===================================== */
+
+session_start();
+
+/* Destroy all session data */
+session_unset();
+session_destroy();
+
+/* Redirect to login page */
+header("Location: ../../frontend/login.html");
+exit();
+?>

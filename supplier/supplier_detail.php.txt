@@ -1,0 +1,122 @@
+<?php
+/* =====================================
+   SUPPLIER DETAILS
+   Online Dropshipping Management System
+===================================== */
+
+session_start();
+include("../database.php");
+
+/* ===== CHECK ADMIN LOGIN ===== */
+if (!isset($_SESSION['admin_id'])) {
+    header("Location: ../../frontend/login.html");
+    exit();
+}
+
+/* ===== ADD SUPPLIER ===== */
+if (isset($_POST['add_supplier'])) {
+
+    $name  = mysqli_real_escape_string($conn, $_POST['name']);
+    $email = mysqli_real_escape_string($conn, $_POST['email']);
+    $phone = mysqli_real_escape_string($conn, $_POST['phone']);
+    $address = mysqli_real_escape_string($conn, $_POST['address']);
+
+    $query = "INSERT INTO supplier(name,email,phone,address)
+              VALUES('$name','$email','$phone','$address')";
+
+    if (insertData($query)) {
+        echo "<script>alert('Supplier Added Successfully');</script>";
+    } else {
+        echo "<script>alert('Failed to Add Supplier');</script>";
+    }
+}
+
+/* ===== FETCH SUPPLIERS ===== */
+$result = getData("SELECT * FROM supplier ORDER BY supplier_id DESC");
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supplier Details</title>
+<link rel="stylesheet" href="../../frontend/css/admin.css">
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="admin-header">
+    <h1>Supplier Details</h1>
+    <a href="../auth/logout.php">Logout</a>
+</div>
+
+<!-- ===== MAIN CONTAINER ===== -->
+<div class="admin-container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <a href="../admin/dashboard.php">Dashboard</a>
+        <a href="../admin/add-product.php">Add Product</a>
+        <a href="../admin/manage-products.php">Manage Products</a>
+        <a href="../admin/manage-orders.php">Manage Orders</a>
+        <a href="supplier-detail.php">Supplier Details</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <h2>Add Supplier</h2>
+
+        <!-- ADD SUPPLIER FORM -->
+        <form class="admin-form" method="POST">
+
+            <label>Supplier Name</label>
+            <input type="text" name="name" required>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <label>Phone</label>
+            <input type="text" name="phone" required>
+
+            <label>Address</label>
+            <textarea name="address" required></textarea>
+
+            <button type="submit" name="add_supplier">
+                Add Supplier
+            </button>
+
+        </form>
+
+        <h2 style="margin-top:30px;">Supplier List</h2>
+
+        <table class="admin-table">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Address</th>
+            </tr>
+
+            <?php while($row = mysqli_fetch_assoc($result)) { ?>
+            <tr>
+                <td><?php echo $row['supplier_id']; ?></td>
+                <td><?php echo $row['name']; ?></td>
+                <td><?php echo $row['email']; ?></td>
+                <td><?php echo $row['phone']; ?></td>
+                <td><?php echo $row['address']; ?></td>
+            </tr>
+            <?php } ?>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

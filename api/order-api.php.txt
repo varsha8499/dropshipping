@@ -1,0 +1,48 @@
+<?php
+/* =====================================
+   ORDER API (JSON RESPONSE)
+   Online Dropshipping Management System
+===================================== */
+
+header("Content-Type: application/json");
+include("../database.php");
+
+/* ===== FETCH ORDER DATA ===== */
+$query = "
+SELECT orders.order_id,
+       orders.customer_id,
+       orders.product_id,
+       orders.quantity,
+       orders.status,
+       customer.name AS customer_name,
+       product.name AS product_name,
+       product.price
+FROM orders
+JOIN customer ON orders.customer_id = customer.customer_id
+JOIN product ON orders.product_id = product.product_id
+ORDER BY orders.order_id DESC
+";
+
+$result = getData($query);
+
+$orders = array();
+
+/* ===== STORE RESULTS ===== */
+while ($row = mysqli_fetch_assoc($result)) {
+
+    $orders[] = array(
+        "order_id"      => $row['order_id'],
+        "customer_id"   => $row['customer_id'],
+        "customer_name" => $row['customer_name'],
+        "product_id"    => $row['product_id'],
+        "product_name"  => $row['product_name'],
+        "price"         => $row['price'],
+        "quantity"      => $row['quantity'],
+        "status"        => $row['status']
+    );
+}
+
+/* ===== RETURN JSON ===== */
+echo json_encode($orders);
+
+?>

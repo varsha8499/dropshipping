@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dropshipping Store</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">NOVA<span>Shop</span></div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Products</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <button class="cart-btn">🛒 Cart</button>
+</header>
+
+<!-- MAIN LAYOUT -->
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside>
+        <h3>Categories</h3>
+        <button onclick="showCategory('Mens')"> Men's</button>
+        <button onclick="showCategory('Womens')"> Women's</button>
+        <button onclick="showCategory('Electronics')"> Electronics</button>
+    </aside>
+
+    <!-- PRODUCT SECTION -->
+    <main>
+        <h1 id="title">Mens Collection</h1>
+
+        <div class="grid" id="products">
+
+            <div class="card">
+                <img src="C:\Users\chait\OneDrive\Pictures\Screenshots\Screenshot 2026-02-18 173536.png">
+                <h3>Stylish Shirt</h3>
+                <p>₹599</p>
+                <button onclick="openModal('Stylish Shirt',599)">Buy Now</button>
+            </div>
+
+            <div class="card">
+                <img src="C:\Users\chait\OneDrive\Pictures\Screenshots\Screenshot 2026-02-18 173633.png">
+                <h3>Denim Jacket</h3>
+                <p>₹999</p>
+                <button onclick="openModal('Denim Jacket',999)">Buy Now</button>
+            </div>
+
+        </div>
+
+        <h2 id="title">Womens Collection</h2>
+
+        <div class="grid" id="products">
+            <div class="card">
+                <img src="C:\Users\chait\OneDrive\Pictures\Screenshots\Screenshot 2026-02-18 174934.png">
+                <h3>Kurti Set</h3>
+                <p>₹499</p>
+                <button onclick="openModal('Kurti set',499)">Buy Now</button>
+            </div>
+        </div>
+    </main>
+
+</div>
+
+<!-- BUY MODAL -->
+<div class="overlay" id="modal">
+    <div class="modal-box">
+        <span class="close" onclick="closeModal()">✕</span>
+
+        <h2>Order Product</h2>
+
+        <input type="text" id="productName" readonly>
+        <input type="text" id="productPrice" readonly>
+
+        <input type="text" placeholder="Your Name">
+        <input type="text" placeholder="Address">
+        <button>Confirm Order</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

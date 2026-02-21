@@ -1,0 +1,31 @@
+<?php
+/* =====================================
+   PRODUCT API (JSON RESPONSE)
+   Online Dropshipping Management System
+===================================== */
+
+header("Content-Type: application/json");
+include("../database.php");
+
+/* ===== GET ALL PRODUCTS ===== */
+$query = "SELECT * FROM product ORDER BY product_id DESC";
+$result = getData($query);
+
+$products = array();
+
+/* ===== FETCH DATA ===== */
+while ($row = mysqli_fetch_assoc($result)) {
+
+    $products[] = array(
+        "product_id" => $row['product_id'],
+        "name"       => $row['name'],
+        "price"      => $row['price'],
+        "description"=> $row['description'],
+        "image"      => $row['image']
+    );
+}
+
+/* ===== RETURN JSON ===== */
+echo json_encode($products);
+
+?>
